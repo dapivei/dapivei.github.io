@@ -12,4 +12,5 @@ publication_types:
 - article-journal
 publication: '*Journal of Political Economy Microeconomics*'
 doi: 10.1086/737243
+publication_short: JPE Micro
 ---

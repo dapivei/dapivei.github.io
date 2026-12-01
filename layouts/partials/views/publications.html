@@ -1,0 +1,87 @@
+{{/*
+  Custom publication list view.
+  Use it in a collection block with `view: publications`.
+
+  Optional fields you can add to a paper's index.md:
+    publication_short: ICML            # short venue label in the left column
+    venue_type: Workshop               # overrides the type shown under the label
+    highlight: Oral Spotlight          # small badge after the title
+    note: "*Equal contribution"        # extra line under the venue
+    author_notes: ["*", "*", ""]       # marks after each author (same order as authors)
+*/}}
+{{ $item := .item }}
+{{ $year := $item.Date.Format "2006" }}
+
+{{/* Your name: written in bold wherever it appears in an author list */}}
+{{ $me := "Daniela Pinto Veizaga" }}
+
+{{/* Publication type label */}}
+{{ $ptype := "" }}
+{{ with $item.Params.publication_types }}{{ $ptype = index . 0 }}{{ end }}
+{{ $label := "Publication" }}
+{{ if eq $ptype "paper-conference" }}{{ $label = "Conference" }}
+{{ else if eq $ptype "article-journal" }}{{ $label = "Journal" }}
+{{ else if eq $ptype "chapter" }}{{ $label = "Book Chapter" }}
+{{ else if eq $ptype "book" }}{{ $label = "Book" }}
+{{ else if eq $ptype "article" }}{{ $label = "Preprint" }}
+{{ else if eq $ptype "thesis" }}{{ $label = "Thesis" }}
+{{ else if eq $ptype "report" }}{{ $label = "Report" }}
+{{ end }}
+{{ with $item.Params.venue_type }}{{ $label = . }}{{ end }}
+
+{{/* Authors, with your name in bold */}}
+{{ $authors := slice }}
+{{ $notes := $item.Params.author_notes | default slice }}
+{{ range $i, $a := $item.Params.authors }}
+  {{ $name := $a }}
+  {{ if eq $a "admin" }}{{ $name = $me }}{{ end }}
+  {{ $mark := "" }}
+  {{ if lt $i (len $notes) }}{{ $mark = index $notes $i }}{{ end }}
+  {{ if eq $name $me }}
+    {{ $authors = $authors | append (printf `<span class="pubx-me">%s</span>%s` (htmlEscape $name) (htmlEscape $mark)) }}
+  {{ else }}
+    {{ $authors = $authors | append (printf `%s%s` (htmlEscape $name) (htmlEscape $mark)) }}
+  {{ end }}
+{{ end }}
+
+<div class="pubx-item">
+  <div class="pubx-side">
+    <div class="pubx-venue">{{ $item.Params.publication_short | default $label }}</div>
+    <div class="pubx-year">{{ $year }}</div>
+    <div class="pubx-type">{{ $label }}</div>
+  </div>
+
+  <div class="pubx-main">
+    <div class="pubx-title">
+      <a href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>
+      {{ with $item.Params.highlight }}<span class="pubx-badge">{{ . }}</span>{{ end }}
+    </div>
+
+    {{ if $authors }}
+    <div class="pubx-authors">{{ delimit $authors ", " | safeHTML }}</div>
+    {{ end }}
+
+    {{ with $item.Params.publication }}
+    <div class="pubx-where">{{ . | markdownify }}, {{ $year }}</div>
+    {{ end }}
+
+    {{ with $item.Params.note }}
+    <div class="pubx-note">{{ . | markdownify }}</div>
+    {{ end }}
+
+    <div class="pubx-links">
+      {{/* Main link: "Paper" (or "Preprint" for preprints). A PDF next to a DOI is labeled "PDF". */}}
+      {{ $main := cond (eq $ptype "article") "Preprint" "Paper" }}
+      {{ with $item.Params.doi }}<a href="https://doi.org/{{ . }}" target="_blank" rel="noopener">{{ $main }}</a>{{ end }}
+      {{ with $item.Params.url_pdf }}<a href="{{ . | relURL }}" target="_blank" rel="noopener">{{ if $item.Params.doi }}PDF{{ else }}{{ $main }}{{ end }}</a>{{ end }}
+      {{ with $item.Params.url_preprint }}<a href="{{ . | relURL }}" target="_blank" rel="noopener">Preprint</a>{{ end }}
+      {{ with $item.Params.url_code }}<a href="{{ . | relURL }}" target="_blank" rel="noopener">Code</a>{{ end }}
+      {{ with $item.Params.url_dataset }}<a href="{{ . | relURL }}" target="_blank" rel="noopener">Dataset</a>{{ end }}
+      {{ with $item.Params.url_slides }}<a href="{{ . | relURL }}" target="_blank" rel="noopener">Slides</a>{{ end }}
+      {{ with $item.Params.url_poster }}<a href="{{ . | relURL }}" target="_blank" rel="noopener">Poster</a>{{ end }}
+      {{ with $item.Params.url_video }}<a href="{{ . | relURL }}" target="_blank" rel="noopener">Video</a>{{ end }}
+      {{ range $item.Params.links }}<a href="{{ .url | safeURL }}" target="_blank" rel="noopener">{{ .name }}</a>{{ end }}
+      {{ with $item.Resources.GetMatch "cite.bib" }}<a href="#" class="js-cite-modal" data-filename="{{ .RelPermalink }}">Cite</a>{{ end }}
+    </div>
+  </div>
+</div>

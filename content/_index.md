@@ -224,8 +224,8 @@ sections:
         folders:
           - publication
     design:
-      columns: '2'
-      view: citation
+      columns: '1'
+      view: publications
   #- block: collection
   #  id: talks
   #  content:
@@ -290,6 +290,4 @@ sections:
       #  netlify:
       #    # Enable CAPTCHA challenge to reduce spam?
       #    captcha: false
-    design:
-      columns: '1'
 ---

@@ -1,0 +1,92 @@
+// ===== Publication list (layouts/partials/views/publications.html) =====
+
+.pubx-item {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+.pubx-item:last-child { border-bottom: none; }
+
+.pubx-side {
+  flex: 0 0 7.5rem;
+  text-align: right;
+  padding-top: 0.15rem;
+}
+.pubx-venue {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.pubx-year {
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0.75;
+}
+.pubx-type {
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  margin-top: 0.15rem;
+}
+
+.pubx-main { flex: 1; min-width: 0; }
+
+.pubx-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 0.3rem;
+}
+.pubx-title a { color: inherit; }
+.pubx-title a:hover { text-decoration: underline; }
+
+.pubx-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.1rem 0.45rem;
+  margin-left: 0.4rem;
+  border-radius: 3px;
+  vertical-align: middle;
+  background: #fdf0d5;
+  color: #8a5a00;
+}
+
+.pubx-authors {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  line-height: 1.45;
+}
+.pubx-me {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pubx-where,
+.pubx-note {
+  font-size: 0.9rem;
+  margin-top: 0.15rem;
+}
+.pubx-where p,
+.pubx-note p { display: inline; margin: 0; }
+.pubx-note { opacity: 0.7; }
+
+.pubx-links { margin-top: 0.4rem; font-size: 0.85rem; }
+.pubx-links a { margin-right: 0.9rem; font-weight: 600; }
+.pubx-links a::before { content: "["; opacity: 0.5; font-weight: 400; }
+.pubx-links a::after  { content: "]"; opacity: 0.5; font-weight: 400; }
+
+.dark .pubx-item { border-bottom-color: rgba(255, 255, 255, 0.12); }
+
+@media (max-width: 576px) {
+  .pubx-item { flex-direction: column; gap: 0.3rem; }
+  .pubx-side { flex: none; text-align: left; display: flex; gap: 0.5rem; align-items: baseline; }
+  .pubx-type::before { content: "· "; }
+}

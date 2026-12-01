@@ -10,7 +10,8 @@ publication_types:
 - chapter
 publication: '*The Environmental Data Science Book*'
 links:
-- name: URL
-  url: 
-    https://edsbook.org/notebooks/gallery/3286b92f-4fae-4cc6-a29e-e408bc844542/notebook
+- name: Notebook
+  url: https://edsbook.org/notebooks/gallery/3286b92f-4fae-4cc6-a29e-e408bc844542/notebook
+publication_short: EDS Book
+venue_type: Notebook
 ---
