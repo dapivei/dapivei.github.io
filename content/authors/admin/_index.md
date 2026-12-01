@@ -16,6 +16,7 @@ status:
 superuser: true
 
 # Links shown under your bio. `label` is the text next to each icon.
+# Add `icon_only: true` to show only the icon.
 social:
   - icon: envelope
     link: 'mailto:daniela.pinto@nyu.edu'
@@ -28,10 +29,15 @@ social:
     icon_pack: fab
     link: https://www.linkedin.com/in/danielapintoveizaga/
     label: LinkedIn
+  - icon: orcid
+    icon_pack: ai
+    link: https://orcid.org/0009-0005-8588-3774
+    label: ORCID
   - icon: x
     icon_pack: fab
     link: https://twitter.com/daleeyoko
     label: X
+    icon_only: true   # show just the X logo, no text
   # To add your CV: upload it as static/uploads/resume.pdf, then uncomment these lines.
   #- icon: file-lines
   #  link: uploads/resume.pdf

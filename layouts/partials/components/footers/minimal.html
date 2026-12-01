@@ -1,2 +1,22 @@
 {{/* Footer line: copyright with the current year */}}
 <p class="footer-copy">© {{ now.Year }} {{ site.Title }}</p>
+
+{{/* Hide top-menu links to homepage sections that have no entries yet */}}
+{{ $empty := slice }}
+{{ if not site.Data.news }}{{ $empty = $empty | append "news" }}{{ end }}
+{{ if not site.Data.talks }}{{ $empty = $empty | append "talks" }}{{ end }}
+{{ if not site.Data.teaching }}{{ $empty = $empty | append "teaching" }}{{ end }}
+{{ with $empty }}
+<script>
+(function () {
+  var empty = {{ . | jsonify | safeJS }};
+  document.querySelectorAll('#navbar-main .nav-link').forEach(function (a) {
+    var hash = (a.getAttribute('href') || '').split('#')[1];
+    if (hash && empty.indexOf(hash) !== -1) {
+      var li = a.closest('li');
+      if (li) li.style.display = 'none';
+    }
+  });
+})();
+</script>
+{{ end }}

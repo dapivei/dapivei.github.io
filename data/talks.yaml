@@ -1,0 +1,15 @@
+# TALKS & POSTERS — newest first. The section stays hidden until there is at least one entry.
+# Copy the example below, remove the # at the start of each line, and fill it in.
+# Only `date`, `title` and `type` are required.
+#
+# - date: "Jul 2026"
+#   type: Poster                      # Talk, Invited talk, Poster, Oral, ...
+#   title: "LakeQA: A Benchmark for Complex Exploratory QA over a Million-Scale Data Lake"
+#   event: International Conference on Machine Learning (ICML)
+#   event_url: https://icml.cc/
+#   location: Seoul, South Korea
+#   slides: https://...               # optional links
+#   poster: https://...
+#   video: https://...
+
+[]

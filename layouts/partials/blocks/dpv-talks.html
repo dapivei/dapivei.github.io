@@ -1,0 +1,30 @@
+{{/* Talks & posters section. Items come from data/talks.yaml */}}
+{{ $items := site.Data.talks | default slice }}
+<div class="col-12">
+{{ if not $items }}<div class="dpv-empty"></div>{{ else }}
+{{ range $items }}
+<div class="pubx-item">
+  <div class="pubx-side">
+    <div class="pubx-venue">{{ .type | default "Talk" }}</div>
+    <div class="pubx-year">{{ .date }}</div>
+  </div>
+  <div class="pubx-main">
+    <div class="pubx-title">{{ .title }}</div>
+    {{ if or .event .location }}
+    <div class="pubx-where">
+      {{ if .event_url }}<a href="{{ .event_url }}" target="_blank" rel="noopener">{{ .event }}</a>{{ else }}{{ .event }}{{ end }}{{ if and .event .location }}, {{ end }}{{ .location }}
+    </div>
+    {{ end }}
+    {{ if or .slides .poster .video .url }}
+    <div class="pubx-links">
+      {{ with .slides }}<a href="{{ . }}" target="_blank" rel="noopener">Slides</a>{{ end }}
+      {{ with .poster }}<a href="{{ . }}" target="_blank" rel="noopener">Poster</a>{{ end }}
+      {{ with .video }}<a href="{{ . }}" target="_blank" rel="noopener">Video</a>{{ end }}
+      {{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">Link</a>{{ end }}
+    </div>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
+{{ end }}
+</div>

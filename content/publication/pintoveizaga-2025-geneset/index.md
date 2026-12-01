@@ -12,7 +12,7 @@ publishDate: '2026-12-01T06:50:26.758986Z'
 publication_types:
 - paper-conference
 publication: '*ICLR 2025 Workshop on Machine Learning for Genomics Explorations (MLGenX)*'
-publication_short: ICLR WS
+publication_short: ICLR
 venue_type: Workshop
 url_pdf: https://openreview.net/pdf?id=mpvp5KP8fR
 ---

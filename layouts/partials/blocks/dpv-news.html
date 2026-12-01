@@ -1,0 +1,76 @@
+{{/* News section. Items come from data/news.yaml.
+     Interactive: filter buttons by `type`, optional "More" details, and "Show all" after 5 items.
+     Without JavaScript every item is simply shown. */}}
+{{ $items := site.Data.news | default slice }}
+<div class="col-12">
+{{ if not $items }}<div class="dpv-empty"></div>{{ else }}
+{{ $types := slice }}
+{{ range $items }}{{ with .type }}{{ if not (in $types .) }}{{ $types = $types | append . }}{{ end }}{{ end }}{{ end }}
+
+<div class="news" data-news data-limit="5">
+  {{ if gt (len $types) 1 }}
+  <div class="news-filters" role="group" aria-label="Filter news">
+    <button type="button" class="news-chip" data-filter="all" aria-pressed="true">All</button>
+    {{ range $types }}<button type="button" class="news-chip" data-filter="{{ . | urlize }}" aria-pressed="false">{{ . }}</button>{{ end }}
+  </div>
+  {{ end }}
+
+  <ul class="news-list">
+    {{ range $n := $items }}
+    <li class="news-item" data-type="{{ .type | default "" | urlize }}">
+      <div class="news-date">{{ .date }}</div>
+      <div class="news-body">
+        <div class="news-text">{{ with .type }}<span class="news-tag">{{ . }}</span>{{ end }}{{ .text | markdownify }}</div>
+        {{ if or .details .link }}
+        <div class="news-extra">
+          {{ with .details }}
+          <details class="news-details">
+            <summary>More</summary>
+            <div class="news-details-body">{{ . | markdownify }}</div>
+          </details>
+          {{ end }}
+          {{ with .link }}<a class="news-link" href="{{ . }}" target="_blank" rel="noopener">{{ $n.link_label | default "Read more" }}</a>{{ end }}
+        </div>
+        {{ end }}
+      </div>
+    </li>
+    {{ end }}
+  </ul>
+
+  <button type="button" class="news-toggle" aria-expanded="false" hidden></button>
+</div>
+
+<script>
+(function () {
+  document.querySelectorAll('[data-news]').forEach(function (root) {
+    var limit = parseInt(root.getAttribute('data-limit'), 10) || 5;
+    var filter = 'all', expanded = false;
+    var items = Array.prototype.slice.call(root.querySelectorAll('.news-item'));
+    var chips = Array.prototype.slice.call(root.querySelectorAll('.news-chip'));
+    var toggle = root.querySelector('.news-toggle');
+
+    function render() {
+      var shown = items.filter(function (li) {
+        return filter === 'all' || li.getAttribute('data-type') === filter;
+      });
+      items.forEach(function (li) { li.hidden = true; });
+      shown.forEach(function (li, i) { li.hidden = !expanded && i >= limit; });
+      toggle.hidden = shown.length <= limit;
+      toggle.textContent = expanded ? 'Show fewer' : 'Show all ' + shown.length + ' updates';
+      toggle.setAttribute('aria-expanded', String(expanded));
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        filter = chip.getAttribute('data-filter');
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+        render();
+      });
+    });
+    toggle.addEventListener('click', function () { expanded = !expanded; render(); });
+    render();
+  });
+})();
+</script>
+{{ end }}
+</div>

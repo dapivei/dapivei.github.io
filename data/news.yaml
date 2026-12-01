@@ -1,0 +1,14 @@
+# NEWS — the section stays hidden until there is at least one item. Put the newest first.
+#
+# Copy this example, remove the # at the start of each line, and fill it in:
+#
+# - date: "Jul 2026"            # written exactly as you want it shown
+#   type: Paper                 # optional: Paper, Talk, Award, Teaching, ... (adds a filter button)
+#   text: "*LakeQA* accepted at **ICML 2026**."     # Markdown: *italics*, **bold**, [links](https://...)
+#   details: "A longer note that opens when someone clicks More."   # optional
+#   link: https://openreview.net/pdf?id=gWoEOFW0CR                  # optional
+#   link_label: Read the paper                                       # optional, default "Read more"
+#
+# When you add your first item, delete the [] below.
+
+[]

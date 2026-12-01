@@ -1,0 +1,67 @@
+# TEACHING — newest first. Entries with the same `term` are grouped under one date.
+# Fields: term, course, role (required); course_url, instructor, instructor_url,
+# institution, topics, materials (optional). `materials` is a list of buttons:
+#   materials:
+#     - name: Slides
+#       url: https://...
+
+- term: Nov–Dec 2026
+  course: "Machine Learning & Data Science, ICTP-PWF Honduras"
+  course_url: https://machine-learning-honduras.org/
+  role: Instructor
+  institution: Tegucigalpa, Honduras
+  topics: Introduction to Python, Introduction to Visualization, Agents and Workflows, and Supervised Algorithms.
+  materials:
+    - name: Slides
+      url: https://dapivei.github.io/escuela-machine-learning-honduras-2026/
+    - name: Notebooks & code
+      url: https://github.com/dapivei/escuela-machine-learning-honduras-2026
+
+- term: Spring 2026
+  course: "DS-UA 111: Principles of Data Science I"
+  role: Tutor
+  instructor: Louis Mittel
+  instructor_url: https://cims.nyu.edu/people/profiles/MITTEL_Louis.html
+  institution: New York University
+
+- term: Spring 2026
+  course: "DS-GA 1021: Probability and Statistics 2"
+  role: Grader
+  instructor: Louis Mittel
+  instructor_url: https://cims.nyu.edu/people/profiles/MITTEL_Louis.html
+  institution: New York University
+
+- term: Fall 2025
+  course: "DS-UA 202: Probability and Statistics 1"
+  role: Course Assistant
+  instructor: Louis Mittel
+  instructor_url: https://cims.nyu.edu/people/profiles/MITTEL_Louis.html
+  institution: New York University
+
+- term: Spring 2025
+  course: "DS-UA 202: Responsible Data Science"
+  role: Teaching Assistant
+  instructor: Umang Bhatt
+  instructor_url: https://umangsbhatt.github.io/
+  institution: New York University
+
+- term: Spring 2025
+  course: "DS-GA 1021: Probability and Statistics 2"
+  role: Course Assistant
+  instructor: Louis Mittel
+  instructor_url: https://cims.nyu.edu/people/profiles/MITTEL_Louis.html
+  institution: New York University
+
+- term: Fall 2024
+  course: "DS-UA 201: Causal Inference"
+  role: Teaching Assistant
+  instructor: Sidharth Sah
+  instructor_url: https://sidharthsah.github.io/
+  institution: New York University
+
+- term: Spring 2024
+  course: "DS-UA 301: Advanced Topics in Data Science"
+  role: Teaching Assistant
+  instructor: Louis Mittel
+  instructor_url: https://cims.nyu.edu/people/profiles/MITTEL_Louis.html
+  institution: New York University

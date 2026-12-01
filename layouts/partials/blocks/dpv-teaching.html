@@ -1,0 +1,31 @@
+{{/* Teaching section. Items come from data/teaching.yaml.
+     Consecutive entries with the same term share one date label. */}}
+{{ $items := site.Data.teaching | default slice }}
+<div class="col-12">
+{{ if not $items }}<div class="dpv-empty"></div>{{ else }}
+<ul class="teach-list">
+  {{ $prev := "" }}
+  {{ range $items }}
+  {{ $first := ne .term $prev }}
+  <li class="teach-item{{ if $first }} teach-item--first{{ end }}">
+    <div class="teach-term">{{ if $first }}{{ .term }}{{ end }}</div>
+    <div class="teach-main">
+      <div class="teach-course">
+        {{ if .course_url }}<a href="{{ .course_url }}" target="_blank" rel="noopener">{{ .course }}</a>{{ else }}{{ .course }}{{ end }}
+      </div>
+      <div class="teach-role">
+        {{ .role }}{{ if .instructor }} for {{ if .instructor_url }}<a href="{{ .instructor_url }}" target="_blank" rel="noopener">{{ .instructor }}</a>{{ else }}{{ .instructor }}{{ end }}{{ end }}{{ with .institution }}, {{ . }}{{ end }}
+      </div>
+      {{ with .topics }}<div class="teach-topics">{{ . | markdownify }}</div>{{ end }}
+      {{ with .materials }}
+      <div class="pubx-links">
+        {{ range . }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .name }}</a>{{ end }}
+      </div>
+      {{ end }}
+    </div>
+  </li>
+  {{ $prev = .term }}
+  {{ end }}
+</ul>
+{{ end }}
+</div>
