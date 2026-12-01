@@ -1,0 +1,26 @@
+# Color theme for Daniela's site (select it in params.yaml: theme_day / theme_night: dpv)
+name = "DPV"
+
+[light]
+  primary = "#7A2E5E"
+  link = "#7A2E5E"
+  link_hover = "#5A1F45"
+  menu_primary = "#FDFCFA"
+  menu_text = "#4A4441"
+  menu_text_active = "#7A2E5E"
+  menu_title = "#27221F"
+  background = "#FDFCFA"
+  home_section_odd = "#FDFCFA"
+  home_section_even = "#FDFCFA"
+
+[dark]
+  primary = "#E2A9CA"
+  link = "#E2A9CA"
+  link_hover = "#F0C9DF"
+  menu_primary = "#1C181A"
+  menu_text = "#CFC7CA"
+  menu_text_active = "#E2A9CA"
+  menu_title = "#F2ECEE"
+  background = "#1C181A"
+  home_section_odd = "#1C181A"
+  home_section_even = "#1C181A"

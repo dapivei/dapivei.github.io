@@ -1,4 +1,13 @@
 ---
+# Your name, as shown at the top of the homepage
+title: Daniela Pinto Veizaga
+
+# Shown under your name
+role: Ph.D. Student in Data Science
+organizations:
+  - name: Center for Data Science, New York University
+    url: https://cds.nyu.edu/
+
 # Status emoji
 status:
   icon: ☕️
@@ -6,50 +15,30 @@ status:
 # Is this the primary user of the site?
 superuser: true
 
-
-# Social/Academic Networking
+# Links shown under your bio. `label` is the text next to each icon.
 social:
   - icon: envelope
     link: 'mailto:daniela.pinto@nyu.edu'
-    label: E-mail Me
-  - icon: x
-    icon_pack: fab
-    link: https://twitter.com/daleeyoko
-    label: Follow me on Twitter
-    display:
-      header: true
+    label: Email
   - icon: github
     icon_pack: fab
     link: https://github.com/dapivei
+    label: GitHub
   - icon: linkedin
     icon_pack: fab
     link: https://www.linkedin.com/in/danielapintoveizaga/
-    
-  # Link to a PDF of your resume/CV.
-  # To use: copy your resume to `static/uploads/resume.pdf`, enable `ai` icons in `params.yaml`,
-  # and uncomment the lines below.
-  #- icon: cv
-  #  icon_pack: ai
+    label: LinkedIn
+  - icon: x
+    icon_pack: fab
+    link: https://twitter.com/daleeyoko
+    label: X
+  # To add your CV: upload it as static/uploads/resume.pdf, then uncomment these lines.
+  #- icon: file-lines
   #  link: uploads/resume.pdf
+  #  label: CV
 
 # Highlight the author in author lists? (true/false)
 highlight_name: true
 ---
 
-<br>
-<br>
-<br>
-<br>
-<br>
-
-
-I am a Ph.D. student in Data Science at the [Center for Data Science (CDS) at New York University](https://cds.nyu.edu/), working in the intersection of Economics and Data Science. 
-
-{style="text-align: justify;"}
-<!---
-<a class="btn btn-outline-primary btn-page-header" href="uploads/resume.pdf" target="_blank" rel="noopener" style="text-align:center">DOWNLOAD CV</a>
--->
-
-  
-
-
+I am a Ph.D. student in Data Science at the [Center for Data Science (CDS) at New York University](https://cds.nyu.edu/), working in the intersection of Economics and Data Science.

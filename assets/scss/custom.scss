@@ -1,92 +1,282 @@
-// ===== Publication list (layouts/partials/views/publications.html) =====
+// =====================================================================
+//  Site styles for Daniela Pinto Veizaga
+//  Colors live in data/themes/dpv.toml, fonts in data/fonts/dpv.toml.
+// =====================================================================
 
+$ink:    #27221F;
+$muted:  #6F6763;
+$rule:   #ECE6E1;
+$plum:   #7A2E5E;
+$wash:   #F4EBF0;
+$serif:  "Newsreader", Georgia, serif;
+
+$d-ink:   #F2ECEE;
+$d-muted: #A9A0A4;
+$d-rule:  #352E31;
+$d-plum:  #E2A9CA;
+$d-wash:  #3A2532;
+
+$measure: 1120px;
+
+body { color: $ink; }
+.dark body, body.dark { color: $d-ink; }
+
+// ---------- Page width and section spacing ----------
+.home-section .container { max-width: $measure; }
+.home-section { padding: 72px 0; }
+#about.home-section { padding-top: 56px; padding-bottom: 64px; }
+
+// Section titles: left-aligned serif with a short plum rule
+.home-section .section-heading {
+  text-align: left !important;
+  margin-bottom: 1.5rem !important;
+}
+.home-section .section-heading h1 {
+  font-family: $serif;
+  font-weight: 500;
+  font-size: 2rem;
+  letter-spacing: -0.01em;
+  padding-top: 1.25rem;
+  border-top: 2px solid $plum;
+  display: inline-block;
+}
+.dark .home-section .section-heading h1 { border-top-color: $d-plum; }
+
+// ---------- Top menu ----------
+.navbar {
+  box-shadow: none !important;
+  border-bottom: 1px solid $rule;
+}
+.dark .navbar { border-bottom-color: $d-rule; }
+.navbar-brand {
+  font-family: $serif !important;
+  font-weight: 500 !important;
+  font-size: 1.3rem !important;
+  text-transform: none !important;
+  letter-spacing: -0.005em;
+}
+.navbar .nav-link { font-weight: 500; font-size: 0.95rem; }
+
+// ---------- Intro (layouts/partials/blocks/about.biography.html) ----------
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 4rem;
+  align-items: end;
+}
+.intro-name {
+  font-family: $serif;
+  font-weight: 500;
+  font-size: clamp(3rem, 7.5vw, 5.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  margin: 0 0 1.75rem;
+  max-width: 8ch;          // breaks the name over two or three lines
+}
+.intro-role {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: $muted;
+  margin-bottom: 1.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid $plum;
+}
+.intro-role a { color: inherit; text-decoration: underline; text-decoration-color: $rule; text-underline-offset: 3px; }
+.intro-role a:hover { color: $plum; text-decoration-color: $plum; }
+
+.intro-bio {
+  font-size: 1.15rem;
+  line-height: 1.65;
+  max-width: 34em;
+}
+.intro-bio p { margin-bottom: 1rem; text-align: left !important; }
+.intro-bio a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+.intro-links {
+  list-style: none;
+  padding: 0;
+  margin: 1.75rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.intro-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid $rule;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: $ink;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.intro-links a:hover,
+.intro-links a:focus-visible {
+  background: $wash;
+  border-color: $plum;
+  color: $plum;
+  text-decoration: none;
+}
+.intro-links i { font-size: 0.95em; color: $plum; }
+
+.intro-photo { margin: 0; }
+.intro-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.dark {
+  .intro-role { color: $d-muted; border-left-color: $d-plum; }
+  .intro-role a { text-decoration-color: $d-rule; }
+  .intro-links a { color: $d-ink; border-color: $d-rule; }
+  .intro-links a:hover { background: $d-wash; border-color: $d-plum; color: $d-plum; }
+  .intro-links i { color: $d-plum; }
+}
+
+@media (max-width: 860px) {
+  .intro { grid-template-columns: 1fr; gap: 2rem; }
+  .intro-photo { order: -1; max-width: 220px; }
+  .intro-name { max-width: none; }
+}
+
+// ---------- Publication list (layouts/partials/views/publications.html) ----------
 .pubx-item {
   display: flex;
-  gap: 1.5rem;
-  padding: 1.1rem 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  gap: 2rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid $rule;
 }
+.pubx-item:first-child { padding-top: 0.5rem; }
 .pubx-item:last-child { border-bottom: none; }
 
 .pubx-side {
-  flex: 0 0 7.5rem;
-  text-align: right;
-  padding-top: 0.15rem;
+  flex: 0 0 7rem;
+  padding-top: 0.2rem;
 }
 .pubx-venue {
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  line-height: 1.2;
+  font-family: $serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: $plum;
 }
 .pubx-year {
-  font-size: 0.85rem;
-  font-weight: 600;
-  opacity: 0.75;
-}
-.pubx-type {
-  font-size: 0.7rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  opacity: 0.55;
+  font-size: 0.9rem;
+  font-weight: 500;
   margin-top: 0.15rem;
 }
+.pubx-type {
+  font-size: 0.8rem;
+  color: $muted;
+}
 
-.pubx-main { flex: 1; min-width: 0; }
+.pubx-main { flex: 1; min-width: 0; max-width: 46rem; }
 
 .pubx-title {
-  font-size: 1.05rem;
-  font-weight: 600;
-  line-height: 1.35;
-  margin-bottom: 0.3rem;
+  font-family: $serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  margin-bottom: 0.4rem;
 }
 .pubx-title a { color: inherit; }
-.pubx-title a:hover { text-decoration: underline; }
+.pubx-title a:hover { color: $plum; text-decoration: none; }
 
 .pubx-badge {
   display: inline-block;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 0.1rem 0.45rem;
+  font-family: "Hanken Grotesk", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.1rem 0.5rem;
   margin-left: 0.4rem;
-  border-radius: 3px;
-  vertical-align: middle;
-  background: #fdf0d5;
-  color: #8a5a00;
+  border-radius: 999px;
+  vertical-align: 0.2em;
+  background: $wash;
+  color: $plum;
 }
 
 .pubx-authors {
-  font-size: 0.9rem;
-  opacity: 0.85;
-  line-height: 1.45;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: $muted;
 }
 .pubx-me {
-  font-weight: 700;
+  color: $ink;
+  font-weight: 600;
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration-color: $plum;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
 
 .pubx-where,
 .pubx-note {
-  font-size: 0.9rem;
-  margin-top: 0.15rem;
+  font-size: 0.95rem;
+  margin-top: 0.2rem;
 }
 .pubx-where p,
 .pubx-note p { display: inline; margin: 0; }
-.pubx-note { opacity: 0.7; }
+.pubx-note { color: $muted; }
 
-.pubx-links { margin-top: 0.4rem; font-size: 0.85rem; }
-.pubx-links a { margin-right: 0.9rem; font-weight: 600; }
-.pubx-links a::before { content: "["; opacity: 0.5; font-weight: 400; }
-.pubx-links a::after  { content: "]"; opacity: 0.5; font-weight: 400; }
+.pubx-links { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.pubx-links a {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid $rule;
+  border-radius: 999px;
+  color: $ink;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.pubx-links a:hover,
+.pubx-links a:focus-visible {
+  background: $wash;
+  border-color: $plum;
+  color: $plum;
+  text-decoration: none;
+}
 
-.dark .pubx-item { border-bottom-color: rgba(255, 255, 255, 0.12); }
+.dark {
+  .pubx-item { border-bottom-color: $d-rule; }
+  .pubx-venue { color: $d-plum; }
+  .pubx-type, .pubx-authors, .pubx-note { color: $d-muted; }
+  .pubx-me { color: $d-ink; text-decoration-color: $d-plum; }
+  .pubx-title a:hover { color: $d-plum; }
+  .pubx-badge { background: $d-wash; color: $d-plum; }
+  .pubx-links a { color: $d-ink; border-color: $d-rule; }
+  .pubx-links a:hover { background: $d-wash; border-color: $d-plum; color: $d-plum; }
+}
 
 @media (max-width: 576px) {
-  .pubx-item { flex-direction: column; gap: 0.3rem; }
-  .pubx-side { flex: none; text-align: left; display: flex; gap: 0.5rem; align-items: baseline; }
-  .pubx-type::before { content: "· "; }
+  .pubx-item { flex-direction: column; gap: 0.5rem; }
+  .pubx-side { flex: none; display: flex; gap: 0.6rem; align-items: baseline; }
+  .pubx-year, .pubx-type { margin: 0; }
+}
+
+// ---------- Gallery ----------
+#gallery .gallery-grid { gap: 12px; }
+#gallery .gallery-item, #gallery .gallery-item a, #gallery .gallery-item img { border-radius: 4px; box-shadow: none !important; }
+
+// ---------- Footer ----------
+.site-footer {
+  border-top: 1px solid $rule;
+  margin-top: 0;
+  padding: 2rem 0 2.5rem;
+  text-align: center;
+}
+.site-footer .footer-copy { margin: 0 0 0.3rem; font-size: 0.9rem; color: $muted; text-align: center; }
+.site-footer .powered-by { font-size: 0.75rem; color: $muted; opacity: 0.8; text-align: center; margin: 0; }
+.site-footer .powered-by a { color: inherit; text-decoration: underline; }
+.dark .site-footer { border-top-color: $d-rule; }
+
+// Keyboard focus
+a:focus-visible { outline: 2px solid $plum; outline-offset: 2px; border-radius: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-links a, .pubx-links a { transition: none; }
 }

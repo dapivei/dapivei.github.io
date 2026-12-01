@@ -1,0 +1,7 @@
+# Fonts for Daniela's site (select it in params.yaml: font: dpv)
+name = "DPV"
+google_fonts = "family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&family=Roboto+Mono"
+heading_font = "Newsreader"
+body_font = "Hanken Grotesk"
+nav_font = "Hanken Grotesk"
+mono_font = "Roboto Mono"

@@ -6,10 +6,10 @@
 # Appearance
 
 appearance:
-  theme_day: minimal
-  theme_night: minimal
-  font: 'custom_font'
-  font_size: L
+  theme_day: dpv
+  theme_night: dpv
+  font: 'dpv'
+  font_size: M
   color: river
 
 # SEO
@@ -19,8 +19,8 @@ marketing:
     site_type: Person
     local_business_type: ''
     org_name: ''
-    description: 'A highly-customizable Hugo academic resume theme powered by Hugo Blox Builder.'
-    twitter: 'GetResearchDev'
+    description: 'Daniela Pinto Veizaga, Ph.D. student in Data Science at the NYU Center for Data Science, working at the intersection of economics and data science.'
+    twitter: 'daleeyoko'
   analytics:
     google_analytics: ''
     baidu_tongji: ''

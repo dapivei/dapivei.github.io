@@ -1,0 +1,60 @@
+{{/* Homepage intro: name, role, bio, links and portrait.
+     Text comes from content/authors/admin/_index.md; the photo is avatar.jpg in that folder. */}}
+
+{{ $block := .wcBlock }}
+{{ $author := "admin" }}
+{{ with .author }}{{ $author = . }}{{ else }}{{ with $block.content.username }}{{ $author = . }}{{ end }}{{ end }}
+
+{{ $p := site.GetPage (printf "/authors/%s" $author) }}
+{{ if not $p }}
+  {{ errorf "Could not find an author page at /authors/%s" $author }}
+{{ end }}
+{{ $person := $p.Params }}
+{{ $avatar := ($p.Resources.ByType "image").GetMatch "*avatar*" }}
+
+<div class="intro">
+  <div class="intro-text">
+    <h1 class="intro-name">{{ $p.Title }}</h1>
+
+    {{ if or $person.role $person.organizations }}
+    <p class="intro-role">
+      {{ with $person.role }}{{ . | markdownify }}{{ end }}
+      {{ range $person.organizations }}
+        <br>{{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}{{ .name }}{{ if .url }}</a>{{ end }}
+      {{ end }}
+    </p>
+    {{ end }}
+
+    {{ with $p.Content }}<div class="intro-bio">{{ . }}</div>{{ end }}
+
+    {{ with $person.social }}
+    <ul class="intro-links">
+      {{ range . }}
+        {{ $pack := or .icon_pack "fas" }}
+        {{ $prefix := cond (in (slice "fab" "fas" "far" "fal") $pack) "fa" $pack }}
+        {{ $link := .link }}
+        {{ $scheme := (urls.Parse $link).Scheme }}
+        {{ $target := "" }}
+        {{ if not $scheme }}
+          {{ $link = .link | relLangURL }}
+        {{ else if in (slice "http" "https") $scheme }}
+          {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
+        {{ end }}
+        <li>
+          <a href="{{ $link | safeURL }}" {{ $target | safeHTMLAttr }}>
+            <i class="{{ $pack }} {{ $prefix }}-{{ .icon }}" aria-hidden="true"></i>
+            <span>{{ .label | default (humanize .icon) }}</span>
+          </a>
+        </li>
+      {{ end }}
+    </ul>
+    {{ end }}
+  </div>
+
+  {{ with $avatar }}
+    {{ $img := .Resize "720x webp q82" }}
+    <figure class="intro-photo">
+      <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $p.Title }}">
+    </figure>
+  {{ end }}
+</div>
