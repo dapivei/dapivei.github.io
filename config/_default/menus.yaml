@@ -1,6 +1,9 @@
 # Links in the top menu. `url: '#id'` jumps to the homepage section with that id.
 # Links to News, Talks and Teaching hide themselves while those lists are empty.
 main:
+  - name: About
+    url: '#about'
+    weight: 5
   - name: News
     url: '#news'
     weight: 10
